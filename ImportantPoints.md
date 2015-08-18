@@ -1,0 +1,1 @@
+* **Build all modules with same compiler:** All modules should be built using the same compiler. As exceptions can pass through module boundaries.
