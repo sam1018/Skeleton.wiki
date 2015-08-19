@@ -1,4 +1,4 @@
-* **Brief Module description:** Skeleton is a plugin based application. Below is a brief description of module types.
+* **Brief Module description:** Skeleton is a module based application. Below is a brief description of module types.
  * Executable: "Skeleton" is the executable. This will run other modules as needed.
  * Implicitly linked modules: "SkeletonInterface" is the only module that will be loaded implicitly (during application loading). Both "Skeleton" and other modules can load this library.
  * Explicitly linked modules: "Skeleton" has two types of explicitly linked modules, that is referred to as plugins.
