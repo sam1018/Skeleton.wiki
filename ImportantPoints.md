@@ -5,7 +5,7 @@
    * Static plugins: These plugins are required to run the application. They are loaded during application loading.
     * Dynamic plugins: These plugins are loaded by the user, as required.
 
-**Note:** **Build all modules with same compiler:** All modules should be built using the same compiler. As exceptions can pass through module boundaries. For the dynamic plugins, it is OK to build them using different compiler as long as the user ensure that, these modules will not throw exceptions.
+**Note:** **Build all modules with same compiler:** All modules should be built using the same compiler. As exceptions can pass through module boundaries. For the dynamic plugins, it is OK to build them using different compiler as long as the user ensures that, these modules will not throw exceptions.
 
 * **PluginInterface module:**
  * This is the only module that should be loaded implicitly.
