@@ -1,7 +1,14 @@
-* **Build all modules with same compiler:** All modules should be built using the same compiler. As exceptions can pass through module boundaries.
+* **Brief Module description:** Skeleton is a plugin based application. Below is a brief description of module types.
+ * Executable: "Skeleton" is the executable. This will run other modules as needed.
+ * Implicitly linked modules: "SkeletonInterface" is the only module that will be loaded implicitly (during application loading). Both "Skeleton" and other modules can load this library.
+ * Explicitly linked modules: "Skeleton" has two types of explicitly linked modules, that is referred to as plugins.
+  * Static plugins: This plugins are required to run the application. They are loaded during application loading.
+  * Dynamic plugins: This plugins are loaded by the user.
+
+**Note:** **Build all modules with same compiler:** All modules should be built using the same compiler. As exceptions can pass through module boundaries. For the dynamic plugins, it is OK to build them using different compiler as long as the user ensure that, these modules will not throw exceptions.
 
 * **PluginInterface module:**
- * This is the only module that should be loaded statically.
+ * This is the only module that should be loaded implicitly.
  * PluginInterface provides various interfaces.
- * Any module that implements an interface from PluginInterface module, will also create the object of the class. That module will have soul ownership of the object.
- * PluginInterface will provide some routine functions to interact with the interface. All modules should use those routine APIs. No class will get direct access to the interface implementation object.
+ * Any plugin that implements an interface from PluginInterface module, will also create the object of the class. That plugin will have soul ownership of the object.
+ * PluginInterface will provide some routine functions to interact with these interfaces. All modules should use these routine APIs. No class will get direct access to the interface implementation object (except of course for the module that implements and instantiates it).
