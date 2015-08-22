@@ -6,3 +6,8 @@
     * Dynamic plugins: These plugins are loaded by the user, as required.
 
 **Note:** **Build all modules with same compiler:** All modules should be built using the same compiler. As exceptions can pass through module boundaries. For the dynamic plugins, it is OK to build them using different compiler as long as the user ensures that, these modules will not throw exceptions.
+
+* **XXXXWindow and XXXXWindowImpl classes in QTUI module:** QTUI module contains some classes like the following, XXXXWindow and XXXXWindowImpl. A brief discussion on them:
+ * **XXXXWindow:** They are the implementation for the interface class GUI::IXXXXWindow. These interface classes reside in PluginInterface module. Instance for these classes are created in MainWindow class. PluginInterface class provides some routine functions, so that they can be interacted with throughout the whole application.
+ * **XXXXWindowImpl:** These class are created by XXXXWindow. These are the actual QT windows or widgets. Although the name implies window, they can be QT window or widget or anything else, as long as MainWindowImpl can use them.
+ * Exception: MainWindow and CoreGUIApplication don't exactly follow the above design. Like, their instances are created from QTUIGlobalData.
