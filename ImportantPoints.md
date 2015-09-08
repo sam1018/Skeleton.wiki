@@ -1,3 +1,8 @@
+* Module dependencies:
+ * Vitals is loaded first
+ * UI is loaded later
+ * Vitals classes will have longer lifetime than UI classes. They will be created before and destroyed after UI classes.
+
 * **Brief Module description:** Skeleton is a module based application. Below is a brief description of module types.
  * Executable: "Skeleton" is the executable. This will run other modules as needed.
  * Implicitly linked modules: "SkeletonInterface" is the only module that will be loaded implicitly (during application loading). Both "Skeleton" and other modules can load this library.
